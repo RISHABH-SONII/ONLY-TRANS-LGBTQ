@@ -132,7 +132,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             8.height,
             Text(
               // "Up your style, check that vibe, and fix that attitude. Sign up—you’re not VIP yet!"
-              "It's OK to be trans"
+               "Free 2 B U"
                   .tr()
                   .toString(),
               style: primaryTextStyle(size: 15, color: white),

@@ -17,9 +17,9 @@ class Gender extends StatefulWidget {
 }
 
 class _GenderState extends State<Gender> {
-  bool male = false;
-  bool cis = false;
-  bool testes = false;
+  bool transMan = false;
+  bool transWomen = false;
+  // bool testes = false;
   bool select = false;
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -57,36 +57,38 @@ class _GenderState extends State<Gender> {
                     height: MediaQuery.of(context).size.height * .065,
                     width: MediaQuery.of(context).size.width * .75,
                     child: Center(
-                        child: Text(/*"TRANS MALE"*/ "MALE/MAN".tr().toString(),
+                        child: Text(/*"TRANS MALE"*/ "TRANS-MAN".tr().toString(),
                             style: TextStyle(
                                 fontSize: 20,
-                                color: male ? primaryColor : secondryColor,
+                                color: transMan ? primaryColor : secondryColor,
                                 fontWeight: FontWeight.bold))),
                   ),
                   onPressed: () {
                     setState(() {
-                      male = !male;
+                      transMan = !transMan;
+                      transWomen = false;
                     });
                   },
                 ),
-                /*    10.height,
+                10.height,
                 OutlinedButton(
                   child: Container(
                     height: MediaQuery.of(context).size.height * .065,
                     width: MediaQuery.of(context).size.width * .75,
                     child: Center(
-                        child: Text("TRANS WOMEN".tr().toString(),
+                        child: Text("TRANS-WOMEN".tr().toString(),
                             style: TextStyle(
                                 fontSize: 20,
-                                color: cis ? primaryColor : secondryColor,
+                                color: transWomen ? primaryColor : secondryColor,
                                 fontWeight: FontWeight.bold))),
                   ),
                   onPressed: () {
                     setState(() {
-                      cis = !cis;
+                      transMan = false;
+                      transWomen = !transWomen;
                     });
                   },
-                ),*/
+                ),
                 10.height,
                 /*  OutlinedButton(
                   child: Container(
@@ -131,16 +133,14 @@ class _GenderState extends State<Gender> {
             child: Align(
               alignment: Alignment.bottomCenter,
               child: InkWell(
-                onTap: (male /*&& cis && testes*/)
+                onTap: (transMan || transWomen)
                     ? () {
                         var userGender;
                         userGender = {
-                          'userGender': male
-                              ? "male"
-                              : cis
-                                  ? "cis"
-                                  : "testes",
-                          'showOnProfile': select
+                          'userGender': transMan
+                              ? "transMan"
+                              : "transWomen",
+                          'showOnProfile': select,
                         };
 
                         widget.userData.addAll(userGender);
@@ -162,7 +162,7 @@ class _GenderState extends State<Gender> {
                     gradient: LinearGradient(
                       begin: Alignment.topRight,
                       end: Alignment.bottomLeft,
-                      colors: (male /*&& cis && testes*/)
+                      colors: (transMan || transWomen)
                           ? [
                               primaryColor.withOpacity(.5),
                               primaryColor.withOpacity(.8),
@@ -171,7 +171,7 @@ class _GenderState extends State<Gender> {
                             ]
                           : [white, white],
                     ), // No gradient if username is empty
-                    color: (male /*&& cis && testes*/)
+                    color: (transMan || transWomen)
                         ? secondryColor
                         : primaryColor, // Fallback color for empty username
                   ),
@@ -183,7 +183,7 @@ class _GenderState extends State<Gender> {
                       style: TextStyle(
                         fontSize: 15,
                         color:
-                            (male /*&& cis && testes*/) ? white : secondryColor,
+                            (transMan || transWomen) ? white : secondryColor,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
