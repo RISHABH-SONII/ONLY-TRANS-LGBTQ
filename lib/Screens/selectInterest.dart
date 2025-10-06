@@ -108,7 +108,7 @@ class _SelectInterestState extends State<SelectInterest> {
                         child: Text("EVERYONE".tr().toString(),
                             style: TextStyle(
                                 fontSize: 20,
-                                color: transWoman ? primaryColor : secondryColor,
+                                color: eyeryone ? primaryColor : secondryColor,
                                 fontWeight: FontWeight.bold))),
                   ),
                   onPressed: () {
